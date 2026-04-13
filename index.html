@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FP Sangilan — Microelectronics Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ────────────────────────────────────────────────── */
+    :root {
+      --bg:        #080b0f;
+      --surface:   #0d1117;
+      --surface2:  #111820;
+      --border:    rgba(255,255,255,0.07);
+      --border-hi: rgba(0,212,170,0.35);
+      --accent:    #00d4aa;
+      --accent2:   #0080ff;
+      --warn:      #ff6b35;
+      --text:      #c8d6e0;
+      --text-dim:  #566878;
+      --text-hi:   #eaf2f8;
+      --mono:      'Space Mono', monospace;
+      --sans:      'DM Sans', sans-serif;
+      --display:   'Syne', sans-serif;
+      --grid-color: rgba(0,212,170,0.04);
+      --gutter:    clamp(1.5rem, 5vw, 4rem);
+    }
+
+    /* ─── RESET ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── GRID BACKGROUND ───────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NOISE OVERLAY ─────────────────────────────────────────── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ─── LAYOUT WRAPPER ────────────────────────────────────────── */
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    /* ─── NAV ───────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      background: rgba(8,11,15,0.8);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+    .nav-logo span { color: var(--text-dim); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      transition: color 0.2s;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ─── HERO ──────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 56px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+    .hero-name {
+      font-family: var(--display);
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 800;
+      color: var(--text-hi);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .hero-name .accent-dot { color: var(--accent); }
+    .hero-title {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.8rem;
+    }
+    .hero-lead {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+    }
+    .hero-lead strong {
+      color: var(--text-hi);
+      font-weight: 500;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.4rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      border: 1px solid var(--accent);
+      font-weight: 700;
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ─── WAFER VIZ ─────────────────────────────────────────────── */
+    .wafer-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .wafer-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .wafer-label .lot { color: var(--accent); }
+    canvas#waferCanvas {
+      border-radius: 50%;
+      border: 1px solid var(--border-hi);
+      box-shadow:
+        0 0 0 1px rgba(0,212,170,0.1),
+        0 0 60px rgba(0,212,170,0.08),
+        inset 0 0 40px rgba(0,0,0,0.6);
+    }
+    .wafer-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      width: 100%;
+      max-width: 300px;
+    }
+    .wstat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.8rem;
+      border-radius: 2px;
+    }
+    .wstat-label {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+    .wstat-value {
+      font-family: var(--mono);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-hi);
+    }
+    .wstat-value.green { color: var(--accent); }
+    .wstat-value.orange { color: var(--warn); }
+
+    /* ─── SECTION HEADERS ───────────────────────────────────────── */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .section-tag {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: var(--text-hi);
+      letter-spacing: -0.02em;
+    }
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ─── EPICLAW SECTION ───────────────────────────────────────── */
+    #epiclaw {
+      padding: 7rem 0;
+    }
+    .epiclaw-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .epiclaw-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0,212,170,0.08);
+      border: 1px solid var(--border-hi);
+      padding: 0.3rem 0.8rem;
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .epiclaw-title {
+      font-family: var(--display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-hi);
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+    .epiclaw-desc {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 1.8rem;
+    }
+    .epiclaw-findings {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .finding {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.75rem;
+      align-items: start;
+      padding: 0.9rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 2px 2px 0;
+    }
+    .finding-num {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--accent);
+      padding-top: 0.1rem;
+    }
+    .finding-text {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .finding-text strong { color: var(--text-hi); font-weight: 500; }
+
+    /* Terminal block */
+    .terminal {
+      background: #050709;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      font-family: var(--mono);
+    }
+    .terminal-bar {
+      background: var(--surface2);
+      padding: 0.5rem 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .terminal-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+    .terminal-dot.r { background: #ff5f57; }
+    .terminal-dot.y { background: #febc2e; }
+    .terminal-dot.g { background: #28c840; }
+    .terminal-title-bar {
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      margin-left: 0.5rem;
+    }
+    .terminal-body {
+      padding: 1.2rem 1.2rem;
+      font-size: 0.72rem;
+      line-height: 1.9;
+      overflow-x: auto;
+    }
+    .t-prompt { color: var(--accent); }
+    .t-cmd { color: var(--text-hi); }
+    .t-out { color: var(--text-dim); }
+    .t-val { color: #febc2e; }
+    .t-err { color: var(--warn); }
+    .t-ok { color: var(--accent); }
+    .t-cursor {
+      display: inline-block;
+      width: 7px; height: 12px;
+      background: var(--accent);
+      animation: blink 1.2s step-end infinite;
+      vertical-align: middle;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ─── SKILLS SECTION ────────────────────────────────────────── */
+    #skills {
+      padding: 7rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .skill-cell {
+      background: var(--surface);
+      padding: 1.4rem 1.4rem;
+      transition: background 0.2s;
+    }
+    .skill-cell:hover { background: var(--surface2); }
+    .skill-cat {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .skill-cat::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      padding: 0.25rem 0.55rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--text);
+      letter-spacing: 0.03em;
+    }
+    .tag.hi {
+      background: rgba(0,212,170,0.06);
+      border-color: rgba(0,212,170,0.2);
+      color: var(--accent);
+    }
+
+    /* ─── RESEARCH / PROJECTS ───────────────────────────────────── */
+    #research {
+      padding: 7rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .project-row {
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: 3rem 1fr auto;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.2rem 1.4rem;
+      transition: background 0.2s;
+      cursor: default;
+    }
+    .project-row:hover { background: var(--surface2); }
+    .project-index {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+    }
+    .project-info {}
+    .project-name {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-hi);
+      margin-bottom: 0.2rem;
+    }
+    .project-meta {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+    }
+    .project-badge {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .badge-scopus { background: rgba(0,128,255,0.1); color: var(--accent2); border: 1px solid rgba(0,128,255,0.25); }
+    .badge-win    { background: rgba(0,212,170,0.08); color: var(--accent);  border: 1px solid var(--border-hi); }
+    .badge-award  { background: rgba(255,107,53,0.08); color: var(--warn);   border: 1px solid rgba(255,107,53,0.25); }
+    .badge-pub    { background: rgba(255,255,255,0.04); color: var(--text-dim); border: 1px solid var(--border); }
+
+    /* ─── ABOUT / STATS ─────────────────────────────────────────── */
+    #about {
+      padding: 7rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-body {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--text);
+    }
+    .about-body p + p { margin-top: 1rem; }
+    .about-body strong { color: var(--text-hi); font-weight: 500; }
+    .stat-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    .stat-cell {
+      background: var(--surface);
+      padding: 1.2rem;
+    }
+    .stat-number {
+      font-family: var(--display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-hi);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-number .unit {
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+    .stat-desc {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+    .info-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .info-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 1rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .info-key {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      padding-top: 0.1rem;
+    }
+    .info-val { color: var(--text); }
+    .info-val strong { color: var(--text-hi); font-weight: 500; }
+    .info-val .accent { color: var(--accent); }
+
+    /* ─── CONTACT ───────────────────────────────────────────────── */
+    #contact {
+      padding: 7rem 0 5rem;
+      border-top: 1px solid var(--border);
+    }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-lead {
+      font-family: var(--display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-hi);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .contact-sub {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.75;
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+      transition: all 0.2s;
+    }
+    .contact-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface2);
+    }
+    .contact-link .icon { font-size: 0.9rem; }
+
+    /* ─── FOOTER ────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+    .footer-copy .accent { color: var(--accent); }
+
+    /* ─── SCAN LINE EFFECT ──────────────────────────────────────── */
+    .scanline {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.15;
+      animation: scan 8s linear infinite;
+      pointer-events: none;
+      z-index: 200;
+    }
+    @keyframes scan {
+      0%   { top: 0; }
+      100% { top: 100vh; }
+    }
+
+    /* ─── ENTRANCE ANIMATIONS ───────────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .hero-grid,
+      .epiclaw-grid,
+      .about-grid,
+      .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .wafer-panel { order: -1; }
+      .nav-links { display: none; }
+      .project-row { grid-template-columns: 2.5rem 1fr; }
+      .project-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scanline"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">FP<span>.</span>SANGILAN <span>// MICROELECTRONICS</span></div>
+      <ul class="nav-links">
+        <li><a href="#epiclaw">epiClaw</a></li>
+        <li><a href="#skills">Stack</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <!-- Left: text -->
+        <div>
+          <div class="hero-eyebrow">Microelectronics · Failure Analysis · AI Tooling</div>
+          <h1 class="hero-name">FP O.<br>Sangilan<span class="accent-dot">.</span></h1>
+          <div class="hero-title">BS CpE — SPECIALIZATION: MICROELECTRONICS &nbsp;·&nbsp; MAPÚA UNIVERSITY</div>
+          <p class="hero-lead">
+            Built a closed-loop failure analysis system that converged on a
+            <strong>742.16Ω parasitic root cause</strong> from real STDF v4 wafer data —
+            identifying a 2.87V VCC excursion in a right-edge Bin 3 cluster across
+            <strong>1,257 dies</strong>.
+            Published researcher (2× Scopus), IEEE Best Conference Paper, Taiwan-experienced.
+          </p>
+          <div class="hero-ctas">
+            <a href="#epiclaw" class="btn btn-primary">View epiClaw ↓</a>
+            <a href="FPSangilan_Revised_CV_v2.docx" class="btn btn-ghost" download>Download CV</a>
+          </div>
+        </div>
+
+        <!-- Right: wafer viz -->
+        <div class="wafer-panel">
+          <div class="wafer-label">
+            LIVE RUN — <span class="lot">LOT-5936</span> &nbsp;·&nbsp; STDF v4 WAFER MAP
+          </div>
+          <canvas id="waferCanvas" width="300" height="300"></canvas>
+          <div class="wafer-stats">
+            <div class="wstat">
+              <div class="wstat-label">Total Dies</div>
+              <div class="wstat-value">1,257</div>
+            </div>
+            <div class="wstat">
+              <div class="wstat-label">Yield</div>
+              <div class="wstat-value green">91.25%</div>
+            </div>
+            <div class="wstat">
+              <div class="wstat-label">Root Cause</div>
+              <div class="wstat-value orange">742.16Ω</div>
+            </div>
+            <div class="wstat">
+              <div class="wstat-label">VCC Excursion</div>
+              <div class="wstat-value orange">2.87V</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EPICLAW -->
+  <section id="epiclaw">
+    <div class="wrap">
+      <div class="section-head fade-up">
+        <span class="section-tag">01 / Flagship</span>
+        <h2 class="section-title">epiClaw</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="epiclaw-grid">
+        <!-- Left: description -->
+        <div class="fade-up">
+          <div class="epiclaw-badge">● ACTIVE — FA Automation Pipeline</div>
+          <h3 class="epiclaw-title">Closed-Loop Failure Analysis Agent for Pre/Post-Silicon Workflows</h3>
+          <p class="epiclaw-desc">
+            A local AI agent pipeline hosted on headless Ubuntu, targeting pre-silicon PCB validation
+            and post-silicon wafer test data analysis. Built on real manufacturing data — not synthetic.
+            Parses STDF v4 records, generates spatial wafer maps, and drives ngspice simulations to
+            converge on quantified root causes autonomously.
+          </p>
+          <div class="epiclaw-findings">
+            <div class="finding">
+              <span class="finding-num">[F1]</span>
+              <span class="finding-text"><strong>STDF v4 parser</strong> (PRR, WCR, DTR) via pystdf/libstdf — calculates lot yields, renders terminal-native spatial maps with WCR notch-corrected coordinate normalization.</span>
+            </div>
+            <div class="finding">
+              <span class="finding-num">[F2]</span>
+              <span class="finding-text"><strong>Spatial bin clustering</strong> on die-coordinate distributions to identify regional process non-uniformities; right-edge Bin 3 failure cluster confirmed in LOT-5936.</span>
+            </div>
+            <div class="finding">
+              <span class="finding-num">[F3]</span>
+              <span class="finding-text"><strong>ngspice integration</strong> — automated RCA correlating physical defects with parametric voltage drops. Converged: <strong>742.16Ω parasitic resistance → 2.87V VCC excursion</strong>.</span>
+            </div>
+            <div class="finding">
+              <span class="finding-num">[F4]</span>
+              <span class="finding-text"><strong>KiCad + LTSpice</strong> interface for multi-layer PCB routing analysis and analog circuit validation within the same agent loop.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: terminal -->
+        <div class="fade-up" style="transition-delay:0.15s">
+          <div class="terminal">
+            <div class="terminal-bar">
+              <div class="terminal-dot r"></div>
+              <div class="terminal-dot y"></div>
+              <div class="terminal-dot g"></div>
+              <span class="terminal-title-bar">epiclaw — ngspice RCA output — LOT-5936</span>
+            </div>
+            <div class="terminal-body">
+<span class="t-prompt">epiClaw@ubuntu:~$</span> <span class="t-cmd">python3 epiclaw.py --lot LOT-5936</span><br>
+<span class="t-out">[ INFO ] Loading STDF v4 archive...</span><br>
+<span class="t-out">[ INFO ] Records parsed: PRR=1257  WCR=1  DTR=84</span><br>
+<span class="t-out">[ INFO ] Yield calculation complete.</span><br>
+<span class="t-val">         Pass: 1147 dies  (91.25%)</span><br>
+<span class="t-err">         Fail:  110 dies  ( 8.75%)</span><br>
+<br>
+<span class="t-out">[ MAP  ] Rendering spatial wafer map (WCR notch-corrected)...</span><br>
+<span class="t-out">[ CLST ] Running spatial bin clustering on Bin 3...</span><br>
+<span class="t-err">[ CLST ] Anomaly detected: right-edge cluster (X: 28–35, Y: 12–19)</span><br>
+<br>
+<span class="t-out">[ RCA  ] Generating ngspice netlist from cluster geometry...</span><br>
+<span class="t-out">[ RCA  ] Simulating parametric VCC excursion...</span><br>
+<span class="t-out">[ RCA  ] Converging...</span><br>
+<br>
+<span class="t-ok">[ RCA  ] ROOT CAUSE CONFIRMED</span><br>
+<span class="t-val">         Parasitic resistance: 742.16 Ω</span><br>
+<span class="t-err">         VCC excursion:        +2.87 V above spec</span><br>
+<span class="t-out">         Failure mode:         Right-edge CMP non-uniformity</span><br>
+<br>
+<span class="t-out">[ OUT  ] Report dispatched → Discord webhook</span><br>
+<span class="t-ok">[ DONE ] epiClaw analysis complete.</span> <span class="t-cursor"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head fade-up">
+        <span class="section-tag">02 / Stack</span>
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="skills-grid fade-up">
+        <div class="skill-cell">
+          <div class="skill-cat">Semiconductor & Data</div>
+          <div class="skill-tags">
+            <span class="tag hi">STDF v4</span>
+            <span class="tag hi">Spatial Wafer Mapping</span>
+            <span class="tag hi">ngspice</span>
+            <span class="tag hi">WCR Notch Correction</span>
+            <span class="tag">Spatial Bin Clustering</span>
+            <span class="tag">SPC / Cp / Cpk</span>
+            <span class="tag">Failure Analysis</span>
+          </div>
+        </div>
+        <div class="skill-cell">
+          <div class="skill-cat">Hardware & EDA</div>
+          <div class="skill-tags">
+            <span class="tag hi">KiCad (multi-layer PCB)</span>
+            <span class="tag hi">LTSpice</span>
+            <span class="tag">NI FPGA</span>
+            <span class="tag">ATMega328P</span>
+            <span class="tag">ESP32</span>
+            <span class="tag">HT32</span>
+            <span class="tag">Jetson Orin Nano</span>
+            <span class="tag">Proteus</span>
+            <span class="tag">uVision</span>
+          </div>
+        </div>
+        <div class="skill-cell">
+          <div class="skill-cat">Software</div>
+          <div class="skill-tags">
+            <span class="tag hi">Python</span>
+            <span class="tag hi">C / C++</span>
+            <span class="tag">Verilog</span>
+            <span class="tag">Bash / Shell</span>
+            <span class="tag">Linux (headless)</span>
+            <span class="tag">MATLAB</span>
+            <span class="tag">C#</span>
+            <span class="tag">Git</span>
+          </div>
+        </div>
+        <div class="skill-cell">
+          <div class="skill-cat">AI / ML</div>
+          <div class="skill-tags">
+            <span class="tag">LLM Pipelines</span>
+            <span class="tag">RAG</span>
+            <span class="tag">OpenVINO</span>
+            <span class="tag">INT8/INT4 Quantization</span>
+            <span class="tag">LlamaIndex</span>
+            <span class="tag">ResNet50</span>
+            <span class="tag">Agentic Frameworks</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH & PROJECTS -->
+  <section id="research">
+    <div class="wrap">
+      <div class="section-head fade-up">
+        <span class="section-tag">03 / Output</span>
+        <h2 class="section-title">Research & Projects</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="project-list fade-up">
+        <div class="project-row">
+          <span class="project-index">P.01</span>
+          <div class="project-info">
+            <div class="project-name">ECICE Taiwan 2025 — Regional Language Classification via ResNet50</div>
+            <div class="project-meta">IEEE · Scopus-Indexed · Taiwan, 2025</div>
+          </div>
+          <span class="project-badge badge-award">Best Paper</span>
+        </div>
+        <div class="project-row">
+          <span class="project-index">P.02</span>
+          <div class="project-info">
+            <div class="project-name">ICCAE Australia 2025 — Lip-Reading for Philippine Regional Language Classification</div>
+            <div class="project-meta">Scopus-Indexed · Cebuano & Ilocano · Australia, 2025</div>
+          </div>
+          <span class="project-badge badge-scopus">Scopus</span>
+        </div>
+        <div class="project-row">
+          <span class="project-index">P.03</span>
+          <div class="project-info">
+            <div class="project-name">Microsoft ASEAN AI for Accessibility Hackathon — "Recap" Teams Plugin</div>
+            <div class="project-meta">Azure · Microsoft Teams · ASEAN-wide, 2025</div>
+          </div>
+          <span class="project-badge badge-win">Champion</span>
+        </div>
+        <div class="project-row">
+          <span class="project-index">P.04</span>
+          <div class="project-info">
+            <div class="project-name">CYCU × ASUS × Intel OpenVINO AI PC Hackathon — "Intseek" RAG Pipeline</div>
+            <div class="project-meta">INT8 Quantization · 7% accuracy improvement · Taiwan, 2025</div>
+          </div>
+          <span class="project-badge badge-award">Hon. Mention</span>
+        </div>
+        <div class="project-row">
+          <span class="project-index">P.05</span>
+          <div class="project-info">
+            <div class="project-name">CYCU Design Summer Camp — AIoT Firmware on Holtek HT32</div>
+            <div class="project-meta">C Firmware · USART · Ultrasonic Sensing · Zhongli, Taiwan, 2025</div>
+          </div>
+          <span class="project-badge badge-win">Silver Medal</span>
+        </div>
+        <div class="project-row">
+          <span class="project-index">P.06</span>
+          <div class="project-info">
+            <div class="project-name">PillPop — Bare ATMega328P Pill Intake Scheduler</div>
+            <div class="project-meta">74LS193 · DS3231 RTC · I2C · Oscilloscope-diagnosed EMF isolation</div>
+          </div>
+          <span class="project-badge badge-pub">Hardware</span>
+        </div>
+        <div class="project-row">
+          <span class="project-index">P.07</span>
+          <div class="project-info">
+            <div class="project-name">Huawei National ICT Competition — Precision Compost Management</div>
+            <div class="project-meta">Huawei ModelArts · Cloud ML · Philippines, 2024</div>
+          </div>
+          <span class="project-badge badge-award">3rd Prize</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head fade-up">
+        <span class="section-tag">04 / Profile</span>
+        <h2 class="section-title">About</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="about-grid fade-up">
+        <div>
+          <div class="about-body">
+            <p>
+              Computer Engineering senior at <strong>Mapúa University</strong> (CHED & ABET Center of Excellence,
+              QS Top 1401+ Global), specializing in Microelectronics. Graduating July 2026
+              <strong>Cum Laude</strong>, ranked <strong>Top 4</strong> in the July 2026 class.
+            </p>
+            <p>
+              Technical focus sits at the intersection of <strong>semiconductor manufacturing data pipelines</strong>,
+              bare-metal firmware, and AI-assisted engineering workflows. Built epiClaw as a practical
+              proof-of-concept for agentic failure analysis on production-grade STDF data.
+            </p>
+            <p>
+              Taiwan-experienced through the <strong>CYCU Design Summer Camp</strong> (Zhongli, Taoyuan, 2025)
+              and the CYCU × ASUS × Intel OpenVINO hackathon. Operationally and culturally oriented
+              toward Taiwan's semiconductor industry.
+            </p>
+            <p>
+              Mapúa's QS Top-1500 standing qualifies graduates for Taiwan's
+              <strong>White-Collar Work Permit Exemption</strong> — no master's degree or 2-year
+              work experience requirement applies.
+            </p>
+          </div>
+          <div class="stat-block">
+            <div class="stat-cell">
+              <div class="stat-number">2<span class="unit">×</span></div>
+              <div class="stat-desc">Scopus Publications</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-number">Top<span class="unit"> 4</span></div>
+              <div class="stat-desc">July 2026 Graduating Class</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-number">1.67</div>
+              <div class="stat-desc">GWA — Cum Laude</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-number">5<span class="unit">+</span></div>
+              <div class="stat-desc">Competition Wins / Awards</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-row">
+            <span class="info-key">Degree</span>
+            <span class="info-val"><strong>BS Computer Engineering</strong>, Microelectronics</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">University</span>
+            <span class="info-val">Mapúa University, Intramuros, Manila</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Graduation</span>
+            <span class="info-val"><span class="accent">July 2026</span></span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">GWA</span>
+            <span class="info-val"><strong>1.6765</strong> — Cum Laude · Top 4 batch</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Target Role</span>
+            <span class="info-val">Product Development Engineer (PDE) — Memory/HBM</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Location</span>
+            <span class="info-val">Parañaque City, Metro Manila, PH</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Taiwan</span>
+            <span class="info-val"><span class="accent">CYCU Exchange, Zhongli, Taoyuan (2025)</span></span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Work Permit</span>
+            <span class="info-val">Top-1500 QS exemption applies (Taiwan)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Languages</span>
+            <span class="info-val">English (fluent) · Filipino (native)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head fade-up">
+        <span class="section-tag">05 / Contact</span>
+        <h2 class="section-title">Get in Touch</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="contact-inner fade-up">
+        <div>
+          <div class="contact-lead">Open to semiconductor industry roles in Taiwan.</div>
+          <p class="contact-sub">
+            Targeting Micron Technology PDE / CSV / PYE roles and similar
+            R&D-track positions in HBM/DRAM product development.
+            Available July 2026 post-graduation.
+          </p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:fsangilan@gmail.com" class="contact-link">
+            <span class="icon">✉</span> fsangilan@gmail.com
+          </a>
+          <a href="mailto:fosangilan@mymail.mapua.edu.ph" class="contact-link">
+            <span class="icon">✉</span> fosangilan@mymail.mapua.edu.ph
+          </a>
+          <a href="tel:+639293511473" class="contact-link">
+            <span class="icon">✆</span> (+63) 929 351 1473
+          </a>
+          <a href="FPSangilan_Revised_CV_v2.docx" class="contact-link btn-primary btn" download style="justify-content:center;">
+            ↓ &nbsp; Download Full CV
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">© 2026 FP O. Sangilan &nbsp;·&nbsp; <span class="accent">Microelectronics · Manila → Taiwan</span></span>
+      <span class="footer-copy" id="ts"></span>
+    </div>
+  </footer>
+
+  <!-- ─── SCRIPTS ──────────────────────────────────────────────── -->
+  <script>
+    /* ── Timestamp ───────────────────────────────────────────── */
+    const ts = document.getElementById('ts');
+    const now = new Date();
+    ts.textContent = now.toISOString().replace('T',' ').slice(0,19) + ' UTC';
+
+    /* ── Wafer Canvas ────────────────────────────────────────── */
+    (function drawWafer() {
+      const canvas = document.getElementById('waferCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const cx = W / 2, cy = H / 2;
+      const R = W / 2 - 4;
+
+      // Die grid parameters
+      const dieSize = 10;
+      const gap = 1;
+      const step = dieSize + gap;
+
+      // Seed-based pseudo-random for deterministic layout
+      function seededRand(seed) {
+        let s = seed;
+        return function() {
+          s = (s * 16807 + 0) % 2147483647;
+          return (s - 1) / 2147483646;
+        };
+      }
+      const rand = seededRand(5936);
+
+      // Background circle
+      const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+      grad.addColorStop(0, '#111c24');
+      grad.addColorStop(0.7, '#0a1118');
+      grad.addColorStop(1, '#06090e');
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Subtle ring lines
+      for (let r = R * 0.33; r < R; r += R * 0.33) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(0,212,170,0.04)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // Notch
+      const notchAngle = -Math.PI / 2; // top
+      ctx.beginPath();
+      ctx.arc(cx, cy - R + 4, 5, 0, Math.PI * 2);
+      ctx.fillStyle = '#080b0f';
+      ctx.fill();
+
+      // Die grid
+      const startX = cx - Math.floor(cx / step) * step;
+      const startY = cy - Math.floor(cy / step) * step;
+
+      for (let x = startX; x < W; x += step) {
+        for (let y = startY; y < H; y += step) {
+          const dx = x + dieSize / 2 - cx;
+          const dy = y + dieSize / 2 - cy;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist + dieSize * 0.7 > R) continue;
+
+          const r = rand();
+
+          // Right-edge fail cluster: X > cx+60, Y: cy-40 to cy+40
+          const isEdge = (x + dieSize / 2) > cx + 62 && Math.abs(dy) < 45;
+
+          let fill;
+          if (isEdge && r < 0.55) {
+            // Bin 3 fail cluster — orange
+            fill = `rgba(255,107,53,${0.5 + r * 0.4})`;
+          } else if (r < 0.02) {
+            // Scattered random fails
+            fill = 'rgba(255,107,53,0.5)';
+          } else if (r < 0.04) {
+            // Marginal
+            fill = 'rgba(254,188,46,0.4)';
+          } else {
+            // Pass — green tinted
+            const brightness = 0.12 + r * 0.08;
+            fill = `rgba(0,212,170,${brightness})`;
+          }
+
+          ctx.fillStyle = fill;
+          ctx.fillRect(x, y, dieSize, dieSize);
+        }
+      }
+
+      // Wafer border
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(0,212,170,0.3)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Cluster annotation arrow
+      ctx.save();
+      ctx.font = '500 9px "Space Mono", monospace';
+      ctx.fillStyle = 'rgba(255,107,53,0.9)';
+      ctx.fillText('BIN 3', cx + 68, cy - 52);
+      ctx.beginPath();
+      ctx.moveTo(cx + 72, cy - 44);
+      ctx.lineTo(cx + 80, cy - 22);
+      ctx.strokeStyle = 'rgba(255,107,53,0.5)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 2]);
+      ctx.stroke();
+      ctx.restore();
+    })();
+
+    /* ── Scroll fade-up ──────────────────────────────────────── */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    /* ── Active nav link ─────────────────────────────────────── */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(a => {
+            a.style.color = a.getAttribute('href') === '#' + e.target.id
+              ? 'var(--accent)' : '';
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+    sections.forEach(s => navObserver.observe(s));
+  </script>
+</body>
+</html>
