@@ -1,36 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FP Sangilan — Microelectronics Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet" />
   <style>
     /* ─── TOKENS ────────────────────────────────────────────────── */
     :root {
-      --bg:        #080b0f;
-      --surface:   #0d1117;
-      --surface2:  #111820;
-      --border:    rgba(255,255,255,0.07);
-      --border-hi: rgba(0,212,170,0.35);
-      --accent:    #00d4aa;
-      --accent2:   #0080ff;
-      --warn:      #ff6b35;
-      --text:      #c8d6e0;
-      --text-dim:  #566878;
-      --text-hi:   #eaf2f8;
-      --mono:      'Space Mono', monospace;
-      --sans:      'DM Sans', sans-serif;
-      --display:   'Syne', sans-serif;
-      --grid-color: rgba(0,212,170,0.04);
-      --gutter:    clamp(1.5rem, 5vw, 4rem);
+      --bg: #080b0f;
+      --surface: #0d1117;
+      --surface2: #111820;
+      --border: rgba(255, 255, 255, 0.07);
+      --border-hi: rgba(0, 212, 170, 0.35);
+      --accent: #00d4aa;
+      --accent2: #0080ff;
+      --warn: #ff6b35;
+      --text: #c8d6e0;
+      --text-dim: #566878;
+      --text-hi: #eaf2f8;
+      --mono: 'Space Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+      --display: 'Syne', sans-serif;
+      --grid-color: rgba(0, 212, 170, 0.04);
+      --gutter: clamp(1.5rem, 5vw, 4rem);
     }
 
     /* ─── RESET ─────────────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background: var(--bg);
       color: var(--text);
@@ -39,8 +52,16 @@
       line-height: 1.6;
       overflow-x: hidden;
     }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
 
     /* ─── GRID BACKGROUND ───────────────────────────────────────── */
     body::before {
@@ -78,12 +99,15 @@
     /* ─── NAV ───────────────────────────────────────────────────── */
     nav {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       z-index: 100;
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(12px);
-      background: rgba(8,11,15,0.8);
+      background: rgba(8, 11, 15, 0.8);
     }
+
     .nav-inner {
       display: flex;
       align-items: center;
@@ -93,18 +117,24 @@
       margin: 0 auto;
       padding: 0 var(--gutter);
     }
+
     .nav-logo {
       font-family: var(--mono);
       font-size: 0.8rem;
       color: var(--accent);
       letter-spacing: 0.1em;
     }
-    .nav-logo span { color: var(--text-dim); }
+
+    .nav-logo span {
+      color: var(--text-dim);
+    }
+
     .nav-links {
       display: flex;
       gap: 2rem;
       list-style: none;
     }
+
     .nav-links a {
       font-family: var(--mono);
       font-size: 0.72rem;
@@ -113,7 +143,10 @@
       transition: color 0.2s;
       text-transform: uppercase;
     }
-    .nav-links a:hover { color: var(--accent); }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
 
     /* ─── HERO ──────────────────────────────────────────────────── */
     #hero {
@@ -122,6 +155,7 @@
       align-items: center;
       padding-top: 56px;
     }
+
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -129,6 +163,7 @@
       align-items: center;
       width: 100%;
     }
+
     .hero-eyebrow {
       font-family: var(--mono);
       font-size: 0.72rem;
@@ -140,6 +175,7 @@
       align-items: center;
       gap: 0.75rem;
     }
+
     .hero-eyebrow::before {
       content: '';
       display: inline-block;
@@ -147,6 +183,7 @@
       height: 1px;
       background: var(--accent);
     }
+
     .hero-name {
       font-family: var(--display);
       font-size: clamp(2.6rem, 5vw, 4rem);
@@ -156,7 +193,11 @@
       letter-spacing: -0.02em;
       margin-bottom: 0.5rem;
     }
-    .hero-name .accent-dot { color: var(--accent); }
+
+    .hero-name .accent-dot {
+      color: var(--accent);
+    }
+
     .hero-title {
       font-family: var(--mono);
       font-size: 0.8rem;
@@ -164,6 +205,7 @@
       letter-spacing: 0.08em;
       margin-bottom: 1.8rem;
     }
+
     .hero-lead {
       font-size: 1.05rem;
       font-weight: 300;
@@ -172,15 +214,18 @@
       margin-bottom: 2.5rem;
       max-width: 480px;
     }
+
     .hero-lead strong {
       color: var(--text-hi);
       font-weight: 500;
     }
+
     .hero-ctas {
       display: flex;
       gap: 1rem;
       flex-wrap: wrap;
     }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -194,21 +239,25 @@
       transition: all 0.2s;
       cursor: pointer;
     }
+
     .btn-primary {
       background: var(--accent);
       color: #000;
       border: 1px solid var(--accent);
       font-weight: 700;
     }
+
     .btn-primary:hover {
       background: transparent;
       color: var(--accent);
     }
+
     .btn-ghost {
       background: transparent;
       color: var(--text-dim);
       border: 1px solid var(--border);
     }
+
     .btn-ghost:hover {
       border-color: var(--accent);
       color: var(--accent);
@@ -222,6 +271,7 @@
       align-items: center;
       gap: 1.2rem;
     }
+
     .wafer-label {
       font-family: var(--mono);
       font-size: 0.65rem;
@@ -230,15 +280,20 @@
       text-transform: uppercase;
       text-align: center;
     }
-    .wafer-label .lot { color: var(--accent); }
+
+    .wafer-label .lot {
+      color: var(--accent);
+    }
+
     canvas#waferCanvas {
       border-radius: 50%;
       border: 1px solid var(--border-hi);
       box-shadow:
-        0 0 0 1px rgba(0,212,170,0.1),
-        0 0 60px rgba(0,212,170,0.08),
-        inset 0 0 40px rgba(0,0,0,0.6);
+        0 0 0 1px rgba(0, 212, 170, 0.1),
+        0 0 60px rgba(0, 212, 170, 0.08),
+        inset 0 0 40px rgba(0, 0, 0, 0.6);
     }
+
     .wafer-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -246,12 +301,14 @@
       width: 100%;
       max-width: 300px;
     }
+
     .wstat {
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 0.6rem 0.8rem;
       border-radius: 2px;
     }
+
     .wstat-label {
       font-family: var(--mono);
       font-size: 0.6rem;
@@ -260,14 +317,21 @@
       text-transform: uppercase;
       margin-bottom: 0.2rem;
     }
+
     .wstat-value {
       font-family: var(--mono);
       font-size: 1rem;
       font-weight: 700;
       color: var(--text-hi);
     }
-    .wstat-value.green { color: var(--accent); }
-    .wstat-value.orange { color: var(--warn); }
+
+    .wstat-value.green {
+      color: var(--accent);
+    }
+
+    .wstat-value.orange {
+      color: var(--warn);
+    }
 
     /* ─── SECTION HEADERS ───────────────────────────────────────── */
     .section-head {
@@ -276,6 +340,7 @@
       gap: 1rem;
       margin-bottom: 3rem;
     }
+
     .section-tag {
       font-family: var(--mono);
       font-size: 0.65rem;
@@ -284,6 +349,7 @@
       text-transform: uppercase;
       white-space: nowrap;
     }
+
     .section-title {
       font-family: var(--display);
       font-size: clamp(1.6rem, 3vw, 2.2rem);
@@ -291,6 +357,7 @@
       color: var(--text-hi);
       letter-spacing: -0.02em;
     }
+
     .section-line {
       flex: 1;
       height: 1px;
@@ -301,17 +368,19 @@
     #epiclaw {
       padding: 7rem 0;
     }
+
     .epiclaw-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 4rem;
       align-items: start;
     }
+
     .epiclaw-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(0,212,170,0.08);
+      background: rgba(0, 212, 170, 0.08);
       border: 1px solid var(--border-hi);
       padding: 0.3rem 0.8rem;
       border-radius: 2px;
@@ -322,6 +391,7 @@
       text-transform: uppercase;
       margin-bottom: 1.2rem;
     }
+
     .epiclaw-title {
       font-family: var(--display);
       font-size: 1.8rem;
@@ -331,6 +401,7 @@
       margin-bottom: 1rem;
       line-height: 1.15;
     }
+
     .epiclaw-desc {
       font-size: 0.95rem;
       font-weight: 300;
@@ -338,11 +409,13 @@
       color: var(--text);
       margin-bottom: 1.8rem;
     }
+
     .epiclaw-findings {
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
     }
+
     .finding {
       display: grid;
       grid-template-columns: auto 1fr;
@@ -354,18 +427,24 @@
       border-left: 3px solid var(--accent);
       border-radius: 0 2px 2px 0;
     }
+
     .finding-num {
       font-family: var(--mono);
       font-size: 0.65rem;
       color: var(--accent);
       padding-top: 0.1rem;
     }
+
     .finding-text {
       font-size: 0.88rem;
       line-height: 1.5;
       color: var(--text);
     }
-    .finding-text strong { color: var(--text-hi); font-weight: 500; }
+
+    .finding-text strong {
+      color: var(--text-hi);
+      font-weight: 500;
+    }
 
     /* Terminal block */
     .terminal {
@@ -375,6 +454,7 @@
       overflow: hidden;
       font-family: var(--mono);
     }
+
     .terminal-bar {
       background: var(--surface2);
       padding: 0.5rem 0.8rem;
@@ -383,45 +463,90 @@
       gap: 0.5rem;
       border-bottom: 1px solid var(--border);
     }
+
     .terminal-dot {
-      width: 8px; height: 8px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
     }
-    .terminal-dot.r { background: #ff5f57; }
-    .terminal-dot.y { background: #febc2e; }
-    .terminal-dot.g { background: #28c840; }
+
+    .terminal-dot.r {
+      background: #ff5f57;
+    }
+
+    .terminal-dot.y {
+      background: #febc2e;
+    }
+
+    .terminal-dot.g {
+      background: #28c840;
+    }
+
     .terminal-title-bar {
       font-size: 0.65rem;
       color: var(--text-dim);
       letter-spacing: 0.08em;
       margin-left: 0.5rem;
     }
+
     .terminal-body {
       padding: 1.2rem 1.2rem;
       font-size: 0.72rem;
       line-height: 1.9;
       overflow-x: auto;
     }
-    .t-prompt { color: var(--accent); }
-    .t-cmd { color: var(--text-hi); }
-    .t-out { color: var(--text-dim); }
-    .t-val { color: #febc2e; }
-    .t-err { color: var(--warn); }
-    .t-ok { color: var(--accent); }
+
+    .t-prompt {
+      color: var(--accent);
+    }
+
+    .t-cmd {
+      color: var(--text-hi);
+    }
+
+    .t-out {
+      color: var(--text-dim);
+    }
+
+    .t-val {
+      color: #febc2e;
+    }
+
+    .t-err {
+      color: var(--warn);
+    }
+
+    .t-ok {
+      color: var(--accent);
+    }
+
     .t-cursor {
       display: inline-block;
-      width: 7px; height: 12px;
+      width: 7px;
+      height: 12px;
       background: var(--accent);
       animation: blink 1.2s step-end infinite;
       vertical-align: middle;
     }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0
+      }
+    }
 
     /* ─── SKILLS SECTION ────────────────────────────────────────── */
     #skills {
       padding: 7rem 0;
       border-top: 1px solid var(--border);
     }
+
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -429,12 +554,17 @@
       background: var(--border);
       border: 1px solid var(--border);
     }
+
     .skill-cell {
       background: var(--surface);
       padding: 1.4rem 1.4rem;
       transition: background 0.2s;
     }
-    .skill-cell:hover { background: var(--surface2); }
+
+    .skill-cell:hover {
+      background: var(--surface2);
+    }
+
     .skill-cat {
       font-family: var(--mono);
       font-size: 0.62rem;
@@ -446,30 +576,34 @@
       align-items: center;
       gap: 0.5rem;
     }
+
     .skill-cat::after {
       content: '';
       flex: 1;
       height: 1px;
       background: var(--border);
     }
+
     .skill-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 0.4rem;
     }
+
     .tag {
       font-family: var(--mono);
       font-size: 0.65rem;
       padding: 0.25rem 0.55rem;
-      background: rgba(255,255,255,0.04);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       border-radius: 2px;
       color: var(--text);
       letter-spacing: 0.03em;
     }
+
     .tag.hi {
-      background: rgba(0,212,170,0.06);
-      border-color: rgba(0,212,170,0.2);
+      background: rgba(0, 212, 170, 0.06);
+      border-color: rgba(0, 212, 170, 0.2);
       color: var(--accent);
     }
 
@@ -478,6 +612,7 @@
       padding: 7rem 0;
       border-top: 1px solid var(--border);
     }
+
     .project-list {
       display: flex;
       flex-direction: column;
@@ -485,6 +620,7 @@
       background: var(--border);
       border: 1px solid var(--border);
     }
+
     .project-row {
       background: var(--surface);
       display: grid;
@@ -495,26 +631,34 @@
       transition: background 0.2s;
       cursor: default;
     }
-    .project-row:hover { background: var(--surface2); }
+
+    .project-row:hover {
+      background: var(--surface2);
+    }
+
     .project-index {
       font-family: var(--mono);
       font-size: 0.65rem;
       color: var(--text-dim);
       letter-spacing: 0.1em;
     }
+
     .project-info {}
+
     .project-name {
       font-size: 0.95rem;
       font-weight: 500;
       color: var(--text-hi);
       margin-bottom: 0.2rem;
     }
+
     .project-meta {
       font-family: var(--mono);
       font-size: 0.65rem;
       color: var(--text-dim);
       letter-spacing: 0.06em;
     }
+
     .project-badge {
       font-family: var(--mono);
       font-size: 0.6rem;
@@ -524,30 +668,60 @@
       border-radius: 2px;
       white-space: nowrap;
     }
-    .badge-scopus { background: rgba(0,128,255,0.1); color: var(--accent2); border: 1px solid rgba(0,128,255,0.25); }
-    .badge-win    { background: rgba(0,212,170,0.08); color: var(--accent);  border: 1px solid var(--border-hi); }
-    .badge-award  { background: rgba(255,107,53,0.08); color: var(--warn);   border: 1px solid rgba(255,107,53,0.25); }
-    .badge-pub    { background: rgba(255,255,255,0.04); color: var(--text-dim); border: 1px solid var(--border); }
+
+    .badge-scopus {
+      background: rgba(0, 128, 255, 0.1);
+      color: var(--accent2);
+      border: 1px solid rgba(0, 128, 255, 0.25);
+    }
+
+    .badge-win {
+      background: rgba(0, 212, 170, 0.08);
+      color: var(--accent);
+      border: 1px solid var(--border-hi);
+    }
+
+    .badge-award {
+      background: rgba(255, 107, 53, 0.08);
+      color: var(--warn);
+      border: 1px solid rgba(255, 107, 53, 0.25);
+    }
+
+    .badge-pub {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+    }
 
     /* ─── ABOUT / STATS ─────────────────────────────────────────── */
     #about {
       padding: 7rem 0;
       border-top: 1px solid var(--border);
     }
+
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 5rem;
       align-items: start;
     }
+
     .about-body {
       font-size: 0.95rem;
       font-weight: 300;
       line-height: 1.85;
       color: var(--text);
     }
-    .about-body p + p { margin-top: 1rem; }
-    .about-body strong { color: var(--text-hi); font-weight: 500; }
+
+    .about-body p+p {
+      margin-top: 1rem;
+    }
+
+    .about-body strong {
+      color: var(--text-hi);
+      font-weight: 500;
+    }
+
     .stat-block {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -556,10 +730,12 @@
       border: 1px solid var(--border);
       margin-top: 2rem;
     }
+
     .stat-cell {
       background: var(--surface);
       padding: 1.2rem;
     }
+
     .stat-number {
       font-family: var(--display);
       font-size: 2rem;
@@ -569,10 +745,12 @@
       line-height: 1;
       margin-bottom: 0.3rem;
     }
+
     .stat-number .unit {
       font-size: 0.9rem;
       color: var(--accent);
     }
+
     .stat-desc {
       font-family: var(--mono);
       font-size: 0.62rem;
@@ -580,11 +758,13 @@
       color: var(--text-dim);
       text-transform: uppercase;
     }
+
     .info-block {
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
     }
+
     .info-row {
       display: grid;
       grid-template-columns: 120px 1fr;
@@ -593,6 +773,7 @@
       border-bottom: 1px solid var(--border);
       font-size: 0.88rem;
     }
+
     .info-key {
       font-family: var(--mono);
       font-size: 0.65rem;
@@ -601,21 +782,33 @@
       text-transform: uppercase;
       padding-top: 0.1rem;
     }
-    .info-val { color: var(--text); }
-    .info-val strong { color: var(--text-hi); font-weight: 500; }
-    .info-val .accent { color: var(--accent); }
+
+    .info-val {
+      color: var(--text);
+    }
+
+    .info-val strong {
+      color: var(--text-hi);
+      font-weight: 500;
+    }
+
+    .info-val .accent {
+      color: var(--accent);
+    }
 
     /* ─── CONTACT ───────────────────────────────────────────────── */
     #contact {
       padding: 7rem 0 5rem;
       border-top: 1px solid var(--border);
     }
+
     .contact-inner {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 5rem;
       align-items: start;
     }
+
     .contact-lead {
       font-family: var(--display);
       font-size: 2rem;
@@ -625,18 +818,21 @@
       line-height: 1.2;
       margin-bottom: 1rem;
     }
+
     .contact-sub {
       font-size: 0.9rem;
       font-weight: 300;
       color: var(--text);
       line-height: 1.75;
     }
+
     .contact-links {
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
       margin-top: 2rem;
     }
+
     .contact-link {
       display: flex;
       align-items: center;
@@ -651,18 +847,23 @@
       letter-spacing: 0.06em;
       transition: all 0.2s;
     }
+
     .contact-link:hover {
       border-color: var(--accent);
       color: var(--accent);
       background: var(--surface2);
     }
-    .contact-link .icon { font-size: 0.9rem; }
+
+    .contact-link .icon {
+      font-size: 0.9rem;
+    }
 
     /* ─── FOOTER ────────────────────────────────────────────────── */
     footer {
       border-top: 1px solid var(--border);
       padding: 1.5rem 0;
     }
+
     .footer-inner {
       display: flex;
       align-items: center;
@@ -671,18 +872,24 @@
       margin: 0 auto;
       padding: 0 var(--gutter);
     }
+
     .footer-copy {
       font-family: var(--mono);
       font-size: 0.65rem;
       letter-spacing: 0.08em;
       color: var(--text-dim);
     }
-    .footer-copy .accent { color: var(--accent); }
+
+    .footer-copy .accent {
+      color: var(--accent);
+    }
 
     /* ─── SCAN LINE EFFECT ──────────────────────────────────────── */
     .scanline {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       height: 2px;
       background: linear-gradient(90deg, transparent, var(--accent), transparent);
       opacity: 0.15;
@@ -690,9 +897,15 @@
       pointer-events: none;
       z-index: 200;
     }
+
     @keyframes scan {
-      0%   { top: 0; }
-      100% { top: 100vh; }
+      0% {
+        top: 0;
+      }
+
+      100% {
+        top: 100vh;
+      }
     }
 
     /* ─── ENTRANCE ANIMATIONS ───────────────────────────────────── */
@@ -701,6 +914,7 @@
       transform: translateY(20px);
       transition: opacity 0.7s ease, transform 0.7s ease;
     }
+
     .fade-up.visible {
       opacity: 1;
       transform: none;
@@ -708,17 +922,34 @@
 
     /* ─── RESPONSIVE ────────────────────────────────────────────── */
     @media (max-width: 768px) {
+
       .hero-grid,
       .epiclaw-grid,
       .about-grid,
-      .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-      .wafer-panel { order: -1; }
-      .nav-links { display: none; }
-      .project-row { grid-template-columns: 2.5rem 1fr; }
-      .project-badge { display: none; }
+      .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .wafer-panel {
+        order: -1;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .project-row {
+        grid-template-columns: 2.5rem 1fr;
+      }
+
+      .project-badge {
+        display: none;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <div class="scanline"></div>
@@ -810,19 +1041,26 @@
           <div class="epiclaw-findings">
             <div class="finding">
               <span class="finding-num">[F1]</span>
-              <span class="finding-text"><strong>STDF v4 parser</strong> (PRR, WCR, DTR) via pystdf/libstdf — calculates lot yields, renders terminal-native spatial maps with WCR notch-corrected coordinate normalization.</span>
+              <span class="finding-text"><strong>STDF v4 parser</strong> (PRR, WCR, DTR) via pystdf/libstdf — calculates
+                lot yields, renders terminal-native spatial maps with WCR notch-corrected coordinate
+                normalization.</span>
             </div>
             <div class="finding">
               <span class="finding-num">[F2]</span>
-              <span class="finding-text"><strong>Spatial bin clustering</strong> on die-coordinate distributions to identify regional process non-uniformities; right-edge Bin 3 failure cluster confirmed in LOT-5936.</span>
+              <span class="finding-text"><strong>Spatial bin clustering</strong> on die-coordinate distributions to
+                identify regional process non-uniformities; right-edge Bin 3 failure cluster confirmed in
+                LOT-5936.</span>
             </div>
             <div class="finding">
               <span class="finding-num">[F3]</span>
-              <span class="finding-text"><strong>ngspice integration</strong> — automated RCA correlating physical defects with parametric voltage drops. Converged: <strong>742.16Ω parasitic resistance → 2.87V VCC excursion</strong>.</span>
+              <span class="finding-text"><strong>ngspice integration</strong> — automated RCA correlating physical
+                defects with parametric voltage drops. Converged: <strong>742.16Ω parasitic resistance → 2.87V VCC
+                  excursion</strong>.</span>
             </div>
             <div class="finding">
               <span class="finding-num">[F4]</span>
-              <span class="finding-text"><strong>KiCad + LTSpice</strong> interface for multi-layer PCB routing analysis and analog circuit validation within the same agent loop.</span>
+              <span class="finding-text"><strong>KiCad + LTSpice</strong> interface for multi-layer PCB routing analysis
+                and analog circuit validation within the same agent loop.</span>
             </div>
           </div>
         </div>
@@ -837,28 +1075,29 @@
               <span class="terminal-title-bar">epiclaw — ngspice RCA output — LOT-5936</span>
             </div>
             <div class="terminal-body">
-<span class="t-prompt">epiClaw@ubuntu:~$</span> <span class="t-cmd">python3 epiclaw.py --lot LOT-5936</span><br>
-<span class="t-out">[ INFO ] Loading STDF v4 archive...</span><br>
-<span class="t-out">[ INFO ] Records parsed: PRR=1257  WCR=1  DTR=84</span><br>
-<span class="t-out">[ INFO ] Yield calculation complete.</span><br>
-<span class="t-val">         Pass: 1147 dies  (91.25%)</span><br>
-<span class="t-err">         Fail:  110 dies  ( 8.75%)</span><br>
-<br>
-<span class="t-out">[ MAP  ] Rendering spatial wafer map (WCR notch-corrected)...</span><br>
-<span class="t-out">[ CLST ] Running spatial bin clustering on Bin 3...</span><br>
-<span class="t-err">[ CLST ] Anomaly detected: right-edge cluster (X: 28–35, Y: 12–19)</span><br>
-<br>
-<span class="t-out">[ RCA  ] Generating ngspice netlist from cluster geometry...</span><br>
-<span class="t-out">[ RCA  ] Simulating parametric VCC excursion...</span><br>
-<span class="t-out">[ RCA  ] Converging...</span><br>
-<br>
-<span class="t-ok">[ RCA  ] ROOT CAUSE CONFIRMED</span><br>
-<span class="t-val">         Parasitic resistance: 742.16 Ω</span><br>
-<span class="t-err">         VCC excursion:        +2.87 V above spec</span><br>
-<span class="t-out">         Failure mode:         Right-edge CMP non-uniformity</span><br>
-<br>
-<span class="t-out">[ OUT  ] Report dispatched → Discord webhook</span><br>
-<span class="t-ok">[ DONE ] epiClaw analysis complete.</span> <span class="t-cursor"></span>
+              <span class="t-prompt">epiClaw@ubuntu:~$</span> <span class="t-cmd">python3 epiclaw.py --lot
+                LOT-5936</span><br>
+              <span class="t-out">[ INFO ] Loading STDF v4 archive...</span><br>
+              <span class="t-out">[ INFO ] Records parsed: PRR=1257 WCR=1 DTR=84</span><br>
+              <span class="t-out">[ INFO ] Yield calculation complete.</span><br>
+              <span class="t-val"> Pass: 1147 dies (91.25%)</span><br>
+              <span class="t-err"> Fail: 110 dies ( 8.75%)</span><br>
+              <br>
+              <span class="t-out">[ MAP ] Rendering spatial wafer map (WCR notch-corrected)...</span><br>
+              <span class="t-out">[ CLST ] Running spatial bin clustering on Bin 3...</span><br>
+              <span class="t-err">[ CLST ] Anomaly detected: right-edge cluster (X: 28–35, Y: 12–19)</span><br>
+              <br>
+              <span class="t-out">[ RCA ] Generating ngspice netlist from cluster geometry...</span><br>
+              <span class="t-out">[ RCA ] Simulating parametric VCC excursion...</span><br>
+              <span class="t-out">[ RCA ] Converging...</span><br>
+              <br>
+              <span class="t-ok">[ RCA ] ROOT CAUSE CONFIRMED</span><br>
+              <span class="t-val"> Parasitic resistance: 742.16 Ω</span><br>
+              <span class="t-err"> VCC excursion: +2.87 V above spec</span><br>
+              <span class="t-out"> Failure mode: Right-edge CMP non-uniformity</span><br>
+              <br>
+              <span class="t-out">[ OUT ] Report dispatched → Discord webhook</span><br>
+              <span class="t-ok">[ DONE ] epiClaw analysis complete.</span> <span class="t-cursor"></span>
             </div>
           </div>
         </div>
@@ -950,7 +1189,8 @@
         <div class="project-row">
           <span class="project-index">P.02</span>
           <div class="project-info">
-            <div class="project-name">ICCAE Australia 2025 — Lip-Reading for Philippine Regional Language Classification</div>
+            <div class="project-name">ICCAE Australia 2025 — Lip-Reading for Philippine Regional Language Classification
+            </div>
             <div class="project-meta">Scopus-Indexed · Cebuano & Ilocano · Australia, 2025</div>
           </div>
           <span class="project-badge badge-scopus">Scopus</span>
@@ -1105,8 +1345,7 @@
         <div>
           <div class="contact-lead">Open to semiconductor industry roles in Taiwan.</div>
           <p class="contact-sub">
-            Targeting Micron Technology PDE / CSV / PYE roles and similar
-            R&D-track positions in HBM/DRAM product development.
+            Targeting Test Engineering and R&D-track positions in HBM/DRAM product development.
             Available July 2026 post-graduation.
           </p>
         </div>
@@ -1120,7 +1359,8 @@
           <a href="tel:+639293511473" class="contact-link">
             <span class="icon">✆</span> (+63) 929 351 1473
           </a>
-          <a href="FPSangilan_Revised_CV_v2.docx" class="contact-link btn-primary btn" download style="justify-content:center;">
+          <a href="FPSangilan_Revised_CV_v2.docx" class="contact-link btn-primary btn" download
+            style="justify-content:center;">
             ↓ &nbsp; Download Full CV
           </a>
         </div>
@@ -1131,7 +1371,7 @@
   <!-- FOOTER -->
   <footer>
     <div class="footer-inner">
-      <span class="footer-copy">© 2026 FP O. Sangilan &nbsp;·&nbsp; <span class="accent">Microelectronics · Manila → Taiwan</span></span>
+      <span class="footer-copy">© 2026 FP O. Sangilan &nbsp;·&nbsp; <span class="accent">Microelectronics</span></span>
       <span class="footer-copy" id="ts"></span>
     </div>
   </footer>
@@ -1141,7 +1381,7 @@
     /* ── Timestamp ───────────────────────────────────────────── */
     const ts = document.getElementById('ts');
     const now = new Date();
-    ts.textContent = now.toISOString().replace('T',' ').slice(0,19) + ' UTC';
+    ts.textContent = now.toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
 
     /* ── Wafer Canvas ────────────────────────────────────────── */
     (function drawWafer() {
@@ -1159,7 +1399,7 @@
       // Seed-based pseudo-random for deterministic layout
       function seededRand(seed) {
         let s = seed;
-        return function() {
+        return function () {
           s = (s * 16807 + 0) % 2147483647;
           return (s - 1) / 2147483646;
         };
@@ -1279,4 +1519,5 @@
     sections.forEach(s => navObserver.observe(s));
   </script>
 </body>
+
 </html>
